@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)..\_build\Runtime\fas_final.API\</BaseOutputPath>
+    <DefaultItemExcludesInProjectFolder>$(DefaultItemExcludesInProjectFolder);bin\**;obj\**</DefaultItemExcludesInProjectFolder>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>$(NoWarn);NU1900;NU1901;NU1902;NU1903;NU1904</NoWarn>
+    <UserSecretsId>90969a3f-c9f9-4381-bba5-0a612e6e2a08</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\fas_final.infrastructure\fas_final.infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\fas_final.infrastructure\DatabaseScripts\TenantA_Crud.sql" Link="DatabaseScripts\TenantA_Crud.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="appsettings.Production.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="KillRunningApi" BeforeTargets="BeforeBuild;_CopyFilesMarkedCopyLocal" Condition="'$(OS)' == 'Windows_NT' AND '$(DesignTimeBuild)' != 'true' AND '$(BuildingProject)' == 'true'">
+    <Exec Command="taskkill /F /IM fas_final.API.exe 2&gt;nul || exit 0" IgnoreExitCode="true" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;$dir = '$(BaseOutputPath)$(Configuration)\net10.0'; if (Test-Path $dir) { Get-ChildItem -Path $dir -Include *.dll,*.exe -Recurse | ForEach-Object { $f = $_; try { [System.IO.File]::OpenWrite($f.FullName).Close() } catch { $old = $f.FullName + '.old'; Move-Item -Path $f.FullName -Destination $old -Force -ErrorAction SilentlyContinue } } }&quot;" IgnoreExitCode="true" />
+  </Target>
+
+</Project>

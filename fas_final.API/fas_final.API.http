@@ -1,0 +1,577 @@
+@fas_final.API_HostAddress = http://fascrm-api.runasp.net
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZDkwMjI0OC01NTg1LTQxYTEtOWM2My00ZTUyNzMzZjhkMzgiLCJlbWFpbCI6ImFkbWluQGZhc2NybS5jb20iLCJqdGkiOiIyYjI4NTMwMC01YmM1LTQxMzgtYTk5My05NDcwOTBlNGJkZTgiLCJleHAiOjIwOTQ5OTE2NTIsImlzcyI6ImZhc19maW5hbC5BUEkiLCJhdWQiOiJmYXNfZmluYWwuQ2xpZW50In0.MBn7PodPK3vIanmm_b2WWza_rFVr1J0UmWnRdcBN0PQ
+GET {{fas_final.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
+# @timeout 120000
+POST {{fas_final.API_HostAddress}}/companies
+Content-Type: application/json
+
+{
+  "companyCode": "COMP001",
+  "companyName": "My First Company",
+  "isActive": true,
+  "createdAt": "2026-09-03T09:15:00"
+}
+###
+
+POST {{fas_final.API_HostAddress}}/devices
+Content-Type: application/json
+
+{
+  "companyId": 1,
+  "deviceCode": "DEV001",
+  "deviceName": "Main PC",
+  "isActive": true,
+  "createdAt": "2026-09-03T09:50:00"
+}
+###
+
+POST {{fas_final.API_HostAddress}}/company-databases
+Content-Type: application/json
+
+{
+  "companyId": 1,
+  "serverName": "db80282.public.databaseasp.net",
+  "databaseName": "db80282",
+  "isActive": true
+}
+###
+
+POST {{fas_final.API_HostAddress}}/company-databases
+Content-Type: application/json
+
+{
+  "companyId": 1,
+  "serverName": "db80282.public.databaseasp.net",
+  "databaseName": "db80282",
+  "isActive": true,
+  "credentialKey": "TenantA"
+}
+###
+
+GET {{fas_final.API_HostAddress}}/test-tenant/1
+Accept: application/json
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productCode": "PROD001",
+  "productName": "Demo Product",
+  "unitPrice": 99.50,
+  "isActive": true
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/products
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+POST {{fas_final.API_HostAddress}}/companies
+Content-Type: application/json
+
+{
+  "companyCode": "COMP002",
+  "companyName": "Second Company",
+  "isActive": true,
+  "createdAt": "2026-11-17T09:15:00"
+}
+
+###
+
+POST {{fas_final.API_HostAddress}}/companies
+Content-Type: application/json
+
+{
+  "companyCode": "COMP003",
+  "companyName": "Third Company",
+  "isActive": true,
+  "createdAt": "2026-11-17T09:15:00"
+}
+###
+
+POST {{fas_final.API_HostAddress}}/company-databases
+Content-Type: application/json
+
+{
+  "companyId": 2,
+  "serverName": "db80281.public.databaseasp.net",
+  "databaseName": "db80281",
+  "isActive": true,
+  "credentialKey": "TenantB"
+}
+
+###
+
+POST {{fas_final.API_HostAddress}}/company-databases
+Content-Type: application/json
+
+{
+  "companyId": 3,
+  "serverName": "db80290.public.databaseasp.net",
+  "databaseName": "db80290",
+  "isActive": true,
+  "credentialKey": "TenantC"
+}
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/products
+Content-Type: application/json
+
+{
+  "productCode": "PROD002",
+  "productName": "Company 1 Product",
+  "unitPrice": 150.00,
+  "isActive": true
+}
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/2/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productCode": "PROD001",
+  "productName": "Company 2 Product",
+  "unitPrice": 200.00,
+  "isActive": true
+}
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/3/products
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productCode": "PROD001",
+  "productName": "Company 3 Product",
+  "unitPrice": 300.00,
+  "isActive": true
+}
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/products
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/2/products
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/3/products
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/customers
+Content-Type: application/json
+
+{
+  "customerCode": "CUST001",
+  "customerName": "Juan Dela Cruz",
+  "contactNumber": "09171234567",
+  "emailAddress": "juan@example.com",
+  "address": "Davao City",
+  "isActive": true,
+  "createdAt": "2026-09-09T16:45:00"
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/customers
+Accept: application/json
+
+###
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/2/customers
+Content-Type: application/json
+
+{
+  "customerCode": "CUST001",
+  "customerName": "Maria Santos",
+  "contactNumber": "09181234567",
+  "emailAddress": "maria@example.com",
+  "address": "Cebu City",
+  "isActive": true,
+  "createdAt": "2026-09-09T16:56:00"
+}
+
+###
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/2/customers
+Accept: application/json
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "ABC Trading",
+  "contactPerson": "Pedro Reyes",
+  "contactNumber": "09191234567",
+  "emailAddress": "pedro@abctrading.com",
+  "address": "Manila",
+  "isActive": true
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/suppliers
+Accept: application/json
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/2/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "XYZ Supplies",
+  "contactPerson": "Ana Gomez",
+  "contactNumber": "09201234567",
+  "emailAddress": "ana@xyzsupplies.com",
+  "address": "Cebu City",
+  "isActive": true
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/2/suppliers
+Accept: application/json
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/3/suppliers
+Content-Type: application/json
+
+{
+  "supplierCode": "SUP001",
+  "supplierName": "Global Goods",
+  "contactPerson": "Jose Cruz",
+  "contactNumber": "09221234567",
+  "emailAddress": "jose@globalgoods.com",
+  "address": "Davao City",
+  "isActive": true
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/3/suppliers
+Accept: application/json
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/sales-orders
+Content-Type: application/json
+
+{
+  "salesOrderCode": "SO001",
+  "customerId": 1,
+  "orderDate": "2026-11-18T09:00:00",
+  "status": "Pending",
+  "isActive": true,
+  "salesOrderDetails": [
+    {
+      "productId": 1,
+      "quantity": 2,
+      "unitPrice": 99.50
+    },
+    {
+      "productId": 2,
+      "quantity": 1,
+      "unitPrice": 150.00
+    }
+  ]
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/sales-orders
+Accept: application/json
+###
+
+GET {{fas_final.API_HostAddress}}/companies
+Accept: application/json
+
+###
+
+GET {{fas_final.API_HostAddress}}/devices
+Accept: application/json
+###
+
+POST {{fas_final.API_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@fascrm.com",
+  "password": "Admin@1234"
+}
+
+###
+
+POST {{fas_final.API_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fascrm.com",
+  "password": "Admin@1234"
+}
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/products
+Accept: application/json
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/products
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJjZDkwMjI0OC01NTg1LTQxYTEtOWM2My00ZTUyNzMzZjhkMzgiLCJlbWFpbCI6ImFkbWluQGZhc2NybS5jb20iLCJqdGkiOiJmNDk3ZGFmNy0yYjFlLTQ1NWEtOGEzZi01NDMzMjQyMTM0NGIiLCJleHAiOjE3OTQ5NzAwNTgsImlzcyI6ImZhc19maW5hbC5BUEkiLCJhdWQiOiJmYXNfZmluYWwuQ2xpZW50In0._wFBCqIGUBXGcrENFTRAHNZRJ8xSrK45bk5NbG9_N4g
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/1/tier?tier=Basic
+Accept: application/json
+
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/2/tier?tier=Standard
+Accept: application/json
+
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/3/tier?tier=Enterprise
+Accept: application/json
+###
+
+GET {{fas_final.API_HostAddress}}/company-databases
+Accept: application/json
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/4/tier?tier=Basic
+Accept: application/json
+
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/5/tier?tier=Standard
+Accept: application/json
+
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/6/tier?tier=Enterprise
+Accept: application/json
+###
+
+PATCH {{fas_final.API_HostAddress}}/company-databases/3/tier?tier=Basic
+Accept: application/json
+###
+###
+
+###
+
+###
+
+POST {{fas_final.API_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fascrm.com",
+  "password": "Admin@1234"
+}
+###
+POST {{fas_final.API_HostAddress}}/tenant/2/inventories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantityOnHand": 100.00,
+  "reorderLevel": 20.00,
+  "lastUpdatedAt": "2026-11-18T09:00:00"
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/2/inventories
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/appointments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "appointmentCode": "APT001",
+  "customerId": 1,
+  "appointmentDate": "2026-11-20T09:00:00",
+  "serviceType": "Installation",
+  "airconBrand": "Daikin",
+  "airconModel": "FTKF25TV",
+  "airconHorsePower": "1.0HP",
+  "airconType": "Split",
+  "serviceAddress": "123 Davao Street, Davao City",
+  "status": "Pending",
+  "notes": "New installation for living room",
+  "isActive": true
+}
+###
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/appointments
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/appointments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "appointmentCode": "APT001",
+  "customerId": 1,
+  "appointmentDate": "2026-11-20T09:00:00",
+  "serviceType": "Installation",
+  "airconBrand": "Daikin",
+  "airconModel": "FTKF25TV",
+  "airconHorsePower": "1.0HP",
+  "airconType": "Split",
+  "serviceAddress": "123 Davao Street, Davao City",
+  "status": "Pending",
+  "notes": "New installation for living room",
+  "isActive": true
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/appointments
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/1/appointments
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "appointmentCode": "APT001",
+  "customerId": 1,
+  "appointmentDate": "2026-11-20T09:00:00",
+  "serviceType": "Installation",
+  "airconBrand": "Daikin",
+  "airconModel": "FTKF25TV",
+  "airconHorsePower": "1.0HP",
+  "airconType": "Split",
+  "serviceAddress": "123 Davao Street, Davao City",
+  "status": "Pending",
+  "notes": "New installation for living room",
+  "isActive": true
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/appointments
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+POST {{fas_final.API_HostAddress}}/tenant/2/inventories
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "productId": 1,
+  "quantityOnHand": 100.00,
+  "reorderLevel": 20.00,
+  "lastUpdatedAt": "2026-11-18T09:00:00"
+}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/2/inventories
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/3/analytics
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/analytics
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/3/analytics
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/analytics
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+###
+###
+
+POST {{fas_final.API_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@fascrm.com",
+  "password": "Admin@1234"
+}
+###
+
+GET {{fas_final.API_HostAddress}}/companies
+Accept: application/json
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/3/analytics
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/analytics
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/1/appointments
+Accept: application/json
+Authorization: Bearer {{token}}
+
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/2/inventories
+Accept: application/json
+Authorization: Bearer {{token}}
+###
+
+GET {{fas_final.API_HostAddress}}/tenant/3/analytics
+Accept: application/json
+Authorization: Bearer {{token}}

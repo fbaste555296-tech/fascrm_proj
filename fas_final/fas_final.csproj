@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{22DE2CF0-D935-4210-B0D2-38C2C9EF9297}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>fas_final</RootNamespace>
+    <AssemblyName>fas_final</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>$(MSBuildThisFileDirectory)..\_build\Current\fas_final\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>$(MSBuildThisFileDirectory)..\_build\Current\fas_final\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ApiClient.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Account.cs" />
+    <Compile Include="Models\SessionContext.cs" />
+    <Compile Include="Services\DatabaseService.cs" />
+    <Compile Include="Services\HybridSyncService.cs" />
+    <Compile Include="Services\SecurityHelper.cs" />
+    <Compile Include="UI\UiTheme.cs" />
+    <Compile Include="Forms\CancellationPolicyForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CancellationPolicyForm.Designer.cs">
+      <DependentUpon>CancellationPolicyForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MainDashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MainDashboardForm.Designer.cs">
+      <DependentUpon>MainDashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DashboardForm.Designer.cs">
+      <DependentUpon>DashboardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerRecordsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerRecordsForm.Designer.cs">
+      <DependentUpon>CustomerRecordsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ServiceAppointmentsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ServiceAppointmentsForm.Designer.cs">
+      <DependentUpon>ServiceAppointmentsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\InvoicesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InvoicesForm.Designer.cs">
+      <DependentUpon>InvoicesForm.cs</DependentUpon>
+    </Compile>
+
+    <Compile Include="Forms\TechniciansForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TechniciansForm.Designer.cs">
+      <DependentUpon>TechniciansForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ManageStaffProfilesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ManageStaffProfilesForm.Designer.cs">
+      <DependentUpon>ManageStaffProfilesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\LoyaltyRewardsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\LoyaltyRewardsForm.Designer.cs">
+      <DependentUpon>LoyaltyRewardsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerInquiriesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerInquiriesForm.Designer.cs">
+      <DependentUpon>CustomerInquiriesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerFeedbackForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerFeedbackForm.Designer.cs">
+      <DependentUpon>CustomerFeedbackForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CustomerNotificationsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CustomerNotificationsForm.Designer.cs">
+      <DependentUpon>CustomerNotificationsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ManagerPermissionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ManagerPermissionsForm.Designer.cs">
+      <DependentUpon>ManagerPermissionsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SubscriptionViewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SubscriptionViewForm.Designer.cs">
+      <DependentUpon>SubscriptionViewForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UserProfileForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UserProfileForm.Designer.cs">
+      <DependentUpon>UserProfileForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\UseCasePlaceholderForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\UseCasePlaceholderForm.Designer.cs">
+      <DependentUpon>UseCasePlaceholderForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ReportingAnalyticsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ReportingAnalyticsForm.Designer.cs">
+      <DependentUpon>ReportingAnalyticsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TechnicianAssignedJobsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TechnicianAssignedJobsForm.Designer.cs">
+      <DependentUpon>TechnicianAssignedJobsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TechnicianUpdateJobStatusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TechnicianUpdateJobStatusForm.Designer.cs">
+      <DependentUpon>TechnicianUpdateJobStatusForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TechnicianLogPartsUsedForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TechnicianLogPartsUsedForm.Designer.cs">
+      <DependentUpon>TechnicianLogPartsUsedForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TechnicianCommissionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TechnicianCommissionsForm.Designer.cs">
+      <DependentUpon>TechnicianCommissionsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CreateAssignJobsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CreateAssignJobsForm.Designer.cs">
+      <DependentUpon>CreateAssignJobsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\DispatchTechniciansForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\DispatchTechniciansForm.Designer.cs">
+      <DependentUpon>DispatchTechniciansForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\MonitorLiveJobStatusForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\MonitorLiveJobStatusForm.Designer.cs">
+      <DependentUpon>MonitorLiveJobStatusForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TrackCommissionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TrackCommissionsForm.Designer.cs">
+      <DependentUpon>TrackCommissionsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\InventoryRestockForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\InventoryRestockForm.Designer.cs">
+      <DependentUpon>InventoryRestockForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TagJobPriorityForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TagJobPriorityForm.Designer.cs">
+      <DependentUpon>TagJobPriorityForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\CategorizeCustomerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\CategorizeCustomerForm.Designer.cs">
+      <DependentUpon>CategorizeCustomerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\BranchesForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\BranchesForm.Designer.cs">
+      <DependentUpon>BranchesForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ManageAdminAccountsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ManageAdminAccountsForm.Designer.cs">
+      <DependentUpon>ManageAdminAccountsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\SystemLogsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\SystemLogsForm.Designer.cs">
+      <DependentUpon>SystemLogsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ManageSubscriptionPlansForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\ManageSubscriptionPlansForm.Designer.cs">
+      <DependentUpon>ManageSubscriptionPlansForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Services\EmailService.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <Content Include="Properties\fas-logo.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="KillStaleAppBeforeBuild" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true' AND '$(BuildingProject)' == 'true'">
+    <Exec Command="taskkill /F /IM fas_final.exe 2&gt;nul || exit 0" IgnoreExitCode="true" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\scripts\unlock.ps1&quot; -targetDir &quot;$(OutputPath)&quot;" IgnoreExitCode="true" />
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\scripts\unlock.ps1&quot; -targetDir &quot;$(ProjectDir)bin\Debug&quot;" IgnoreExitCode="true" />
+  </Target>
+  <Target Name="SyncToBinDebug" AfterTargets="AfterBuild" Condition="'$(DesignTimeBuild)' != 'true' AND '$(BuildingProject)' == 'true'">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)..\scripts\unlock.ps1&quot; -targetDir &quot;$(ProjectDir)bin\Debug&quot;" IgnoreExitCode="true" />
+    <ItemGroup>
+      <OutputFiles Include="$(TargetDir)**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(OutputFiles)" DestinationFiles="@(OutputFiles->'$(ProjectDir)bin\Debug\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

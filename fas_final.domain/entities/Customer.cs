@@ -1,0 +1,26 @@
+﻿namespace fas_final.domain.entities;
+
+public class Customer
+{
+    public int CustomerId { get; set; }
+
+    public string CustomerCode { get; set; } = string.Empty;
+
+    public string CustomerName { get; set; } = string.Empty;
+
+    public string? ContactNumber { get; set; }
+
+    public string? EmailAddress { get; set; }
+
+    public string? Address { get; set; }
+
+    public int LoyaltyPoints { get; set; }
+
+    public bool IsActive { get; set; } = true;
+
+    public string SyncStatus { get; set; } = "Synced";
+
+    public Guid? ClientGeneratedId { get; set; }
+
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}

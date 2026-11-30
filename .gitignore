@@ -1,0 +1,25 @@
+# Build output
+bin/
+obj/
+_build/
+
+# Visual Studio and local tooling
+.vs/
+.dotnet-cli/
+*.user
+*.suo
+
+# Logs and temporary files
+*.log
+scratch/
+
+# Local configuration and secrets
+appsettings.Local.json
+appsettings.*.Local.json
+fas_final.API/appsettings.json
+fas_final.API/appsettings.Development.json
+fas_final.API/appsettings.Production.json
+
+# OS files
+.DS_Store
+Thumbs.db

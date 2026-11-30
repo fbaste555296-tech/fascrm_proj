@@ -1,0 +1,8 @@
+﻿# EditorConfig for FAS CRM
+root = true
+
+[*.cs]
+charset = utf-8-bom
+
+# IDE0005: Using directive is unnecessary.
+dotnet_diagnostic.IDE0005.severity = none

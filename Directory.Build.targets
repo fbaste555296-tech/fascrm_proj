@@ -1,0 +1,5 @@
+<Project>
+  <Target Name="KillStaleBinariesBeforeBuild" BeforeTargets="BeforeBuild" Condition="'$(DesignTimeBuild)' != 'true' AND '$(BuildingProject)' == 'true'">
+    <Exec Command="taskkill /F /T /IM fas_final.API.exe 2&gt;nul &amp; taskkill /F /T /IM fas_final.exe 2&gt;nul &amp; taskkill /F /T /IM TestRetentionException.exe 2&gt;nul &amp; taskkill /F /T /IM VerifyReportingAndHeader.exe 2&gt;nul &amp; exit 0" IgnoreExitCode="true" />
+  </Target>
+</Project>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="fas_final.API/fas_final.API.csproj" />
+  <Project Path="fas_final.domain/fas_final.domain.csproj" />
+  <Project Path="fas_final.infrastructure/fas_final.infrastructure.csproj" />
+  <Project Path="fas_final/fas_final.csproj" Id="22de2cf0-d935-4210-b0d2-38c2c9ef9297" />
+</Solution>
